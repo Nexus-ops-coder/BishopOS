@@ -10,10 +10,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip project
+      - name: Unzip newest project
         run: |
+          ZIP=$(ls BishopOS-v*.zip | sort -V | tail -1)
+          echo "Using $ZIP"
           mkdir project
-          for z in *.zip; do unzip -q -o "$z" -d project; done
+          unzip -q "$ZIP" -d project
 
       - uses: actions/setup-java@v4
         with:
